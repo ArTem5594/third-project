@@ -1,6 +1,6 @@
-/* Принудительная тёмная тема */
 
-/* Принудительная тёмная тема */
+
+
 
 :root.theme-dark {
     color-scheme: dark;
@@ -18,7 +18,7 @@
 }
 
 
-/* Автоматическая тёмная тема */
+
 
 @media (prefers-color-scheme: dark) {
     :root.theme_auto {

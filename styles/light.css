@@ -1,4 +1,4 @@
-/* Принудительная светлая тема */
+
 
 :root.theme-light {
     color-scheme: light;
@@ -15,7 +15,7 @@
     --page-background-image: url('../images/cover-image-light.png');
 }
 
-/* Автоматическая светлая тема */
+
 
 @media (prefers-color-scheme: light) {
     :root.theme_auto {
@@ -37,8 +37,6 @@
         display: none;
     }
 }
-
-/* Скрытие REC при принудительной светлой теме */
 
 :root.theme-light .rec-decor {
     display: none;

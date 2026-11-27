@@ -10,7 +10,7 @@ const themes = {
 const themeClasses = Object.values(themes);
 const activeClass = 'header__theme-menu-button_active';
 
-// Переключение темы и обновление кнопок
+
 function setTheme(button) {
     const theme = themes[button.dataset.theme];
 
@@ -28,12 +28,11 @@ function setTheme(button) {
     });
 }
 
-// Обработка нажатий
 buttons.forEach((button) => {
     button.addEventListener('click', () => setTheme(button));
 });
 
-// Начальная тема
+
 const initialButton = [...buttons].find((button) =>
     button.classList.contains(activeClass)
 );
