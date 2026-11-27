@@ -1,0 +1,26 @@
+
+
+:root {
+    color-scheme: dark;
+
+    /* Типографика */
+    --font-family: 'IBM Plex Mono', monospace;
+    --font-size: 18px;
+    --line-height: 1.3;
+
+    /* Цвета тёмной темы */
+    --accent-color: #ff0070;
+    --text-color: #f1b2ce;
+    --title-color: #db00ff;
+    --background-color: #000028;
+
+    --title-decor-background: var(--accent-color);
+    --title-decor-color: #000028;
+    --section-title-color: var(--accent-color);
+
+    /* Фоновое изображение */
+    --page-background-image: url('../images/cover-image-dark.png');
+
+    /* Отступы */
+    --main-gap: 50px;
+}

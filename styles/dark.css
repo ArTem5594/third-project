@@ -1,0 +1,38 @@
+/* Принудительная тёмная тема */
+
+/* Принудительная тёмная тема */
+
+:root.theme-dark {
+    color-scheme: dark;
+
+    --accent-color: #ff0070;
+    --text-color: #f1b2ce;
+    --title-color: #db00ff;
+    --background-color: #000028;
+
+    --title-decor-background: var(--accent-color);
+    --title-decor-color: #000028;
+    --section-title-color: var(--accent-color);
+
+    --page-background-image: url('../images/cover-image-dark.png');
+}
+
+
+/* Автоматическая тёмная тема */
+
+@media (prefers-color-scheme: dark) {
+    :root.theme_auto {
+        color-scheme: dark;
+
+        --accent-color: #ff0070;
+        --text-color: #f1b2ce;
+        --title-color: #db00ff;
+        --background-color: #000028;
+
+        --title-decor-background: var(--accent-color);
+        --title-decor-color: #000028;
+        --section-title-color: var(--accent-color);
+
+        --page-background-image: url('../images/cover-image-dark.png');
+    }
+}

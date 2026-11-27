@@ -1,0 +1,439 @@
+/* =========================================
+   1. ОСНОВНЫЕ НАСТРОЙКИ
+========================================= */
+
+.page {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background-image: var(--page-background-image);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+}
+
+
+/* =========================================
+   2. ОБЛОЖКА, ШАПКА И ПОДВАЛ
+========================================= */
+
+.cover {
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 10px;
+}
+
+.header {
+    align-items: start;
+}
+
+.footer {
+    grid-template-rows: 1fr;
+    place-items: center;
+}
+
+
+/* =========================================
+   3. ДЕКОРАТИВНЫЕ УГОЛКИ
+========================================= */
+
+.decorated-zone {
+    position: relative;
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+    content: "";
+    position: absolute;
+
+    width: 25px;
+    height: 25px;
+
+    pointer-events: none;
+}
+
+.decorated-zone::before {
+    inset-block-start: 10px;
+    inset-inline-end: 10px;
+
+    border-block-start: 1px solid var(--accent-color);
+    border-inline-end: 1px solid var(--accent-color);
+}
+
+.decorated-zone::after {
+    inset-block-end: 10px;
+    inset-inline-start: 10px;
+
+    border-block-end: 1px solid var(--accent-color);
+    border-inline-start: 1px solid var(--accent-color);
+}
+
+
+/* =========================================
+   4. ПЕРЕКЛЮЧАТЕЛЬ ТЕМ
+========================================= */
+
+.header__theme-menu {
+    justify-self: end;
+    z-index: 2;
+
+    margin-block: 65px;
+}
+
+.header__theme-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.header__theme-menu-button {
+    padding: 5px 12px;
+
+    border: 1px solid transparent;
+    background: transparent;
+
+    color: var(--accent-color);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.header__theme-menu-button_active {
+    border-color: currentColor;
+    pointer-events: none;
+}
+
+.header__theme-menu-button:hover {
+    border-block-end-color: currentColor;
+}
+
+.header__theme-menu-button:focus-visible {
+    outline: 1px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   5. ИНДИКАТОР REC
+========================================= */
+
+.rec-decor {
+    position: absolute;
+
+    inset-block-start: 10px;
+    inset-inline-end: 28px;
+}
+
+.rec-decor::before {
+    content: "REC";
+
+    color: var(--accent-color);
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+.rec-decor::after {
+    content: "";
+    position: absolute;
+
+    inset-block-start: 5px;
+    inset-inline-end: -18px;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    box-shadow: 0 0 5px 2px var(--accent-color);
+}
+
+
+/* =========================================
+   6. ЗАГОЛОВКИ ОБЛОЖКИ
+========================================= */
+
+.page-title {
+    margin: 0;
+
+    color: var(--title-color);
+
+    font-size: clamp(
+        7.25rem,
+        7.0115rem + 1.0178vw,
+        7.5rem
+    );
+
+    font-weight: 700;
+    line-height: 0.83;
+    letter-spacing: -0.1em;
+}
+
+.shadow-decor {
+    text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+.header .page-title {
+    grid-row: 2;
+    align-self: center;
+    justify-self: start;
+}
+
+.header__title {
+    grid-row: 3;
+    align-self: end;
+    justify-self: end;
+
+    max-width: 100%;
+    margin-block-end: 55px;
+    padding-inline: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.footer .page-title {
+    justify-self: center;
+}
+
+
+/* =========================================
+   7. ОСНОВНОЙ КОНТЕНТ
+========================================= */
+
+.main {
+    display: grid;
+    gap: var(--main-gap);
+
+    padding: 40px 10px;
+}
+
+
+/* =========================================
+   8. СЕКЦИИ И ЗАГОЛОВКИ
+========================================= */
+
+.section {
+    display: grid;
+    gap: 20px;
+}
+
+.title {
+    margin: 0;
+
+    font-size: var(--font-size);
+    font-weight: 700;
+    line-height: var(--line-height);
+}
+
+.section > .title {
+    color: var(--section-title-color);
+}
+
+.title-decor {
+    color: var(--title-decor-color);
+    background-color: var(--title-decor-background);
+}
+
+
+/* =========================================
+   9. СТАТЬИ
+========================================= */
+
+.articles-list {
+    display: grid;
+    gap: 20px;
+}
+
+.article {
+    display: grid;
+    gap: 10px;
+}
+
+.section-how__content {
+    display: grid;
+    gap: 20px;
+}
+
+.section-how__articles-list .title {
+    font-weight: 400;
+}
+
+
+/* =========================================
+   10. ГАЛЕРЕЯ
+========================================= */
+
+.section-gallery {
+    grid-template-columns: 1fr;
+}
+
+.gallery-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.gallery-list__item {
+    min-width: 0;
+}
+
+.gallery-list__item-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   11. ПЛАНШЕТЫ
+========================================= */
+
+@media (min-width: 768px) {
+
+    :root {
+        --main-gap: 80px;
+    }
+
+    .cover {
+        padding: 20px;
+    }
+
+    .decorated-zone::before {
+        inset-block-start: 20px;
+        inset-inline-end: 20px;
+    }
+
+    .decorated-zone::after {
+        inset-block-end: 20px;
+        inset-inline-start: 20px;
+    }
+
+    .header__theme-menu {
+        margin-block-start: 170px;
+        margin-block-end: 70px;
+    }
+
+    .header__theme-menu-list {
+        flex-direction: row;
+    }
+
+    .page-title {
+        font-size: clamp(
+            7.5rem,
+            0.5625rem + 14.4531vw,
+            9.8125rem
+        );
+    }
+
+    .header__title {
+        inline-size: clamp(
+            364px,
+            calc(50% - 10px),
+            491px
+        );
+    }
+
+    .main {
+        padding: 60px 20px;
+    }
+
+    .section {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        column-gap: 20px;
+    }
+
+    .section > .title {
+        grid-column: 1;
+    }
+
+    .section > .articles-list {
+        grid-column: 2;
+    }
+
+    .section-how__content {
+        grid-column: 2;
+    }
+
+    .section-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================
+   12. КОМПЬЮТЕРЫ
+========================================= */
+
+@media (min-width: 1024px) {
+
+    .main {
+        padding: 60px 30px;
+    }
+
+    .section {
+        column-gap: 30px;
+    }
+
+    .section:not(.section-what) > .articles-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section-what > .articles-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .section-how__articles-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: minmax(140px, 20vw);
+    }
+
+    .gallery-list__item:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    .gallery-list__item:nth-child(2),
+    .gallery-list__item:nth-child(3) {
+        grid-column: 3;
+    }
+
+    .gallery-list__item:nth-child(4) {
+        grid-column: 1;
+    }
+
+    .gallery-list__item:nth-child(5) {
+        grid-column: span 2;
+    }
+
+    .gallery-list__item-img {
+        height: 100%;
+    }
+
+    .header__theme-menu {
+        justify-self: center;
+
+        margin-block: 0 215px;
+        margin-inline-start: 20px;
+    }
+}

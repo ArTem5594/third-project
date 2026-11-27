@@ -1,0 +1,46 @@
+/* Принудительная светлая тема */
+
+:root.theme-light {
+    color-scheme: light;
+
+    --accent-color: #ff8dcb;
+    --text-color: #353430;
+    --title-color: #ffc2e6;
+    --background-color: #fff1f7;
+
+    --title-decor-background: var(--accent-color);
+    --title-decor-color: #353430;
+    --section-title-color: var(--text-color);
+
+    --page-background-image: url('../images/cover-image-light.png');
+}
+
+/* Автоматическая светлая тема */
+
+@media (prefers-color-scheme: light) {
+    :root.theme_auto {
+        color-scheme: light;
+
+        --accent-color: #ff8dcb;
+        --text-color: #353430;
+        --title-color: #ffc2e6;
+        --background-color: #fff1f7;
+
+        --title-decor-background: var(--accent-color);
+        --title-decor-color: #353430;
+        --section-title-color: var(--text-color);
+
+        --page-background-image: url('../images/cover-image-light.png');
+    }
+
+    .theme_auto .rec-decor {
+        display: none;
+    }
+}
+
+/* Скрытие REC при принудительной светлой теме */
+
+:root.theme-light .rec-decor {
+    display: none;
+}
+
